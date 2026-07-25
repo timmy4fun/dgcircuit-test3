@@ -1,0 +1,17 @@
+DORPSGARAGE CIRCUIT RACER CHANGELOG
+
+v1.2.1
+- Info-knop toegevoegd op het startscherm.
+- Volledige speluitleg toegevoegd.
+- Uitleg over computer- en touchbediening.
+- Uitleg over banen, baanbouwer en testmodus.
+- Uitleg over auto's, kleuren en tegenstanders.
+- Uitleg over rondetelling, asfalt, gras, geluid en pauze.
+
+v1.2.0
+- Vier ingebouwde circuits toegevoegd.
+- Garage met vier autotypes en kleurkeuze toegevoegd.
+- Auto- en baankeuze worden opgeslagen.
+
+v1.1.0
+- Baanbouwer en optionele tegenstanders toegevoegd.

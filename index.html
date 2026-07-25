@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#173f31">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dorpsgarage Circuit">
+  <title>Dorpsgarage Circuit Racer v1.2.1</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <canvas id="game"></canvas>
+
+  <section id="startScreen" class="panel branded-panel">
+    <p class="version">CIRCUIT RACER — VERSIE 1.2.1</p>
+    <img class="brand-logo brand-logo-large" src="assets/dorpsgarage-logo-large.png" alt="Dorpsgarage">
+    <h1>Dorpsgarage Circuit Racer</h1>
+    <div class="menu-block">
+      <label for="trackSelect">Kies een baan</label>
+      <select id="trackSelect">
+        <option value="dorpsring">Dorpsring</option>
+        <option value="slingerbaan">Slingerbaan</option>
+        <option value="snelleovaal">Snelle ovaal</option>
+        <option value="bergpas">Bergpas</option>
+        <option value="custom">Mijn eigen baan</option>
+      </select>
+    </div>
+
+    <div class="menu-block garage-block">
+      <div class="garage-title">Kies je auto</div>
+      <div id="carChoices" class="car-choices">
+        <button class="car-choice selected" data-car="sport">
+          <span class="car-preview sport-preview"></span>
+          <span>Sport</span>
+        </button>
+        <button class="car-choice" data-car="classic">
+          <span class="car-preview classic-preview"></span>
+          <span>Klassiek</span>
+        </button>
+        <button class="car-choice" data-car="rally">
+          <span class="car-preview rally-preview"></span>
+          <span>Rally</span>
+        </button>
+        <button class="car-choice" data-car="formula">
+          <span class="car-preview formula-preview"></span>
+          <span>Formule</span>
+        </button>
+      </div>
+
+      <label class="color-row" for="carColor">
+        <span>Kleur</span>
+        <input id="carColor" type="color" value="#1677ff">
+      </label>
+    </div>
+
+    <button id="startBtn" class="primary">Start race</button>
+    <button id="builderBtn" class="builder-button">Zelf een baan bouwen</button>
+
+    <label class="toggle-row">
+      <span>Tegenstanders</span>
+      <input id="opponentsToggle" type="checkbox" checked>
+      <span class="toggle"></span>
+    </label>
+
+    <button id="soundBtn" class="secondary">Geluid: aan</button>
+    <button id="infoBtn" class="info-button">ℹ Speluitleg</button>
+    <p id="customStatus" class="small"></p><p id="trackDescription" class="small track-description"></p>
+    <p class="small">Pc: pijltjestoetsen of WASD. Telefoon: gebruik de knoppen onderin.</p>
+  </section>
+
+  <section id="builderPanel" class="builder-panel hidden">
+    <div class="builder-top">
+      <div>
+        <strong>Baanbouwer</strong>
+        <span id="pointCount">0 baanpunten</span>
+      </div>
+      <button id="builderExitBtn" class="mini danger">Sluiten</button>
+    </div>
+    <p class="builder-help">Tik of klik rondom het scherm om de middellijn van je circuit te tekenen. Zet minimaal 8 punten. Het laatste punt wordt automatisch met het eerste verbonden.</p>
+    <div class="builder-actions">
+      <button id="undoPointBtn" class="mini">Ongedaan</button>
+      <button id="clearTrackBtn" class="mini danger">Wissen</button>
+      <button id="saveTrackBtn" class="mini success">Opslaan</button>
+      <button id="testTrackBtn" class="mini primary-mini">Testen</button>
+      <button id="raceTrackBtn" class="mini primary-mini">Racen</button>
+    </div>
+  </section>
+
+
+  <section id="infoScreen" class="panel info-panel hidden">
+    <div class="info-header">
+      <h2>Speluitleg</h2>
+      <button id="infoCloseBtn" class="info-close" aria-label="Sluiten">✕</button>
+    </div>
+
+    <div class="info-content">
+      <article>
+        <h3>Doel van het spel</h3>
+        <p>Rijd drie volledige ronden over het circuit. Probeer zo snel mogelijk te finishen en versla de computergestuurde tegenstanders wanneer die zijn ingeschakeld.</p>
+      </article>
+
+      <article>
+        <h3>Besturing op computer</h3>
+        <p><strong>↑ of W:</strong> gas geven<br>
+        <strong>↓ of S:</strong> remmen en achteruitrijden<br>
+        <strong>← of A:</strong> links sturen<br>
+        <strong>→ of D:</strong> rechts sturen<br>
+        <strong>Spatie:</strong> pauzeren</p>
+      </article>
+
+      <article>
+        <h3>Besturing op telefoon of tablet</h3>
+        <p>Gebruik de ronde knoppen onderin het scherm. Links staan de stuurknoppen. Rechts staan GAS en REM.</p>
+      </article>
+
+      <article>
+        <h3>Banen kiezen</h3>
+        <p>Op het startscherm kun je uit meerdere standaardbanen kiezen. Heb je zelf een baan opgeslagen, dan verschijnt die ook als <strong>Mijn eigen baan</strong>.</p>
+      </article>
+
+      <article>
+        <h3>Je eigen baan bouwen</h3>
+        <p>Kies <strong>Zelf een baan bouwen</strong>. Tik of klik minimaal acht baanpunten op het scherm. Het spel verbindt het laatste punt automatisch met het eerste punt.</p>
+        <p>Met <strong>Ongedaan</strong> verwijder je het laatste punt. Met <strong>Wissen</strong> begin je opnieuw. Kies daarna <strong>Opslaan</strong>, <strong>Testen</strong> of <strong>Racen</strong>.</p>
+      </article>
+
+      <article>
+        <h3>Testen en racen</h3>
+        <p>In de testmodus rijd je zonder tegenstanders. In de racemodus kun je op het startscherm kiezen of computertegenstanders meedoen.</p>
+      </article>
+
+      <article>
+        <h3>Auto kiezen</h3>
+        <p><strong>Sport:</strong> uitgebalanceerd.<br>
+        <strong>Klassiek:</strong> rustiger en stabieler.<br>
+        <strong>Rally:</strong> snelle acceleratie en scherp sturen.<br>
+        <strong>Formule:</strong> hoogste topsnelheid en zeer direct sturen.</p>
+        <p>Met de kleurkiezer bepaal je zelf de kleur van je auto. Je keuze wordt automatisch opgeslagen.</p>
+      </article>
+
+      <article>
+        <h3>Rondetelling</h3>
+        <p>Een ronde telt pas wanneer je alle delen van de baan in de juiste volgorde hebt gereden en daarna vooruit over de start-finishlijn rijdt.</p>
+      </article>
+
+      <article>
+        <h3>Asfalt en gras</h3>
+        <p>Op asfalt rijdt de auto het snelst. Op gras verlies je snelheid en heb je minder grip.</p>
+      </article>
+
+      <article>
+        <h3>Geluid en pauze</h3>
+        <p>Met <strong>Geluid</strong> zet je alle geluiden aan of uit. Tijdens het racen kun je met de autoknop alleen het motorgeluid uitschakelen. Gebruik de pauzeknop om het spel tijdelijk stil te zetten.</p>
+      </article>
+    </div>
+
+    <button id="infoBottomCloseBtn" class="primary">Terug naar het menu</button>
+  </section>
+
+  <section id="finishScreen" class="panel branded-panel hidden">
+    <img class="brand-logo brand-logo-large finish-logo" src="assets/dorpsgarage-logo-large.png" alt="Dorpsgarage">
+    <h2 id="finishTitle">Finish!</h2>
+    <p id="finalTime"></p>
+    <p id="positionText"></p>
+    <p id="bestTime"></p>
+    <button id="restartBtn" class="primary">Opnieuw racen</button>
+    <button id="editAgainBtn" class="secondary">Baan aanpassen</button>
+    <button id="finishHomeBtn" class="secondary">Terug naar start</button>
+  </section>
+
+  <header id="hud" class="hidden">
+    <div class="hud-brand">
+      <img class="hud-logo" src="assets/dorpsgarage-logo.png" alt="">
+      <div class="hud-data">
+        <span id="lap">Ronde 1 / 3</span>
+        <span id="timer">00:00.000</span>
+      </div>
+    </div>
+    <div class="hud-status">
+      <span id="position">1 / 1</span>
+      <span id="speed">0 km/u</span>
+      <span id="surface">Asfalt</span>
+    </div>
+  </header>
+
+  <button id="pauseBtn" class="pause hidden" aria-label="Pauzeren">Ⅱ</button>
+  <button id="engineSoundBtn" class="engine-sound hidden" aria-label="Motorgeluid aan of uit">🚗🔊</button>
+
+  <section id="pauseScreen" class="panel hidden">
+    <h2>Gepauzeerd</h2>
+    <button id="resumeBtn" class="primary">Verder spelen</button>
+    <button id="quitBtn" class="secondary">Terug naar start</button>
+  </section>
+
+  <div id="controls" class="hidden" aria-label="Touchbediening">
+    <div class="control-group steering">
+      <button id="leftBtn" aria-label="Links sturen">◀</button>
+      <button id="rightBtn" aria-label="Rechts sturen">▶</button>
+    </div>
+    <div class="control-group pedals">
+      <button id="brakeBtn" class="brake" aria-label="Remmen">REM</button>
+      <button id="gasBtn" class="gas" aria-label="Gas geven">GAS</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
